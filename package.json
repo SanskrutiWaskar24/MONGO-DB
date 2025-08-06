@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "mongoose": "^8.17.0"
+  },
+  "name": "mongo-db",
+  "description": "",
+  "version": "1.0.0",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SanskrutiWaskar24/MONGO-DB.git"
+  },
+  "author": "sans",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/SanskrutiWaskar24/MONGO-DB/issues"
+  },
+  "homepage": "https://github.com/SanskrutiWaskar24/MONGO-DB#readme"
+}
