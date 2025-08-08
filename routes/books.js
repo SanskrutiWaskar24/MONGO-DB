@@ -1,6 +1,6 @@
 const express = require("express");
 
-const{getAllBooks, getSingleBookById ,getAllIssuedBooks} = require("../controllers/book-controller.js");
+const{getAllBooks, getSingleBookById ,getAllIssuedBooks, addnewBook, updateBookById} = require("../controllers/book-controller.js");
 
 const { users } = require("../data/users.json");
 
@@ -98,32 +98,33 @@ router.get("/:id",getSingleBookById);
 // acess: public
 // parameteers : none
 //data-id,name,author,genere,prize,publisher
-router.post("/", (req,res)=>{
-    const {data} = req.body;
-    if(!data){
-        return res.status(404).json({
-            success:false,
-            message:"no data to add a book",
-        })
-    }
+// router.post("/", (req,res)=>{
+//     const {data} = req.body;
+//     if(!data){
+//         return res.status(404).json({
+//             success:false,
+//             message:"no data to add a book",
+//         })
+//     }
 
-    const book = books.find((each)=> each.id ===data.id);
-    if(book){
-        return res.status(404).json({
-            success:false,
-            message:"id already exists",
-        })
-    }
+//     const book = books.find((each)=> each.id ===data.id);
+//     if(book){
+//         return res.status(404).json({
+//             success:false,
+//             message:"id already exists",
+//         })
+//     }
 
-    const allBooks =  {...books, data};
+//     const allBooks =  {...books, data};
 
-    return res.status(201).json({
-        success:true,
-        message:"added a book successfully,,,",
-        data:allBooks
-    })
+//     return res.status(201).json({
+//         success:true,
+//         message:"added a book successfully,,,",
+//         data:allBooks
+//     })
 
-})
+// })
+router.post("/",addnewBook);
 
 
 // route :/:id
@@ -131,31 +132,33 @@ router.post("/", (req,res)=>{
 // description : updating a book by their id
 // acess: public
 // parameteers : id
-router.put("/update/:id",(req,res)=>{
+// router.put("/update/:id",(req,res)=>{
 
-    const id = req.params.id;
-    const data  = req.body.data;
+//     const id = req.params.id;
+//     const data  = req.body.data;
 
-    const book = books.find((each)=>each.id===id);
-    if(!book){
-        return res.status(404).json({
-            success:false,
-            message:"id not found",
-        })
-    }
+//     const book = books.find((each)=>each.id===id);
+//     if(!book){
+//         return res.status(404).json({
+//             success:false,
+//             message:"id not found",
+//         })
+//     }
 
-    const updateData = books.map((each)=>{
-     if (each.id === id) {
-        return {...each, ...data};
-     }
-     return each;
-    })
-    return res.status(200).json({
-        success:true,
-        message:"updated a boo by their id",
-        data:updateData,
-    })
-})
+//     const updateData = books.map((each)=>{
+//      if (each.id === id) {
+//         return {...each, ...data};
+//      }
+//      return each;
+//     })
+//     return res.status(200).json({
+//         success:true,
+//         message:"updated a boo by their id",
+//         data:updateData,
+//     })
+// })
+
+router.put("/update/:id",updateBookById);
 
 
 

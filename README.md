@@ -34,3 +34,24 @@ foreign key :
 >> referential intigrity
 user table                 books table
 issued book 2(foreignkey)  issuedbook:2(primary key)
+
+
+
+DTO DATA TRANSFER OBJECT
+var obj1 :{
+    name 
+    age
+    id
+    gender
+}
+||
+||
+||DTO transfering of data from one obj to another obj
+||
+||
+var obj2 :{
+    name 
+    age
+    id
+    gender
+}
