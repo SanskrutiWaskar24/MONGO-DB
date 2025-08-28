@@ -3,6 +3,8 @@ const express = require("express");
 const { users } = require("../data/users.json");
 const router = express.Router();
 
+const {UserModel, BookModel } = require("../models/index");
+
 // route :/
 // method :  get
 // description : get all users
