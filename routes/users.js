@@ -178,7 +178,7 @@ router.get("/subscription-details/:id", (req, res) => {
   };
 
   // Jan 1 1970 UTC
-  let returnDate = getDateInDays(user.returnDate);
+  let returnDate = getDateInDays(user.subscriptionDate);
   let currentDate = getDateInDays();
   let subscriptionDate = getDateInDays(user.subscriptionDate);
   let subscriptionExpiration = subscriptionType(subscriptionDate);

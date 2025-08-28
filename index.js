@@ -1,9 +1,13 @@
 const express = require("express");
+const dotenv = require("dotenv");
 
 const userRouter = require("./routes/users.js");
 const booksRouter = require("./routes/books.js");
+const DbConnection = require("./databaseConnection.js");
 
+dotenv.config();
 const app = express();
+DbConnection();
 
 const PORT = 8081;
 

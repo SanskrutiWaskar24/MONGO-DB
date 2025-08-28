@@ -17,10 +17,10 @@
       "surname": "Doe",
       "email": "user@email.com",
       "issuedBook": "2",
-      "issuedDate": "07/25/2025",
-      "returnDate": "08/25/2025",
+      "issuedDate": "01/04/2025",
+      "returnDate": "10/04/2025",
       "subscriptionType": "Basic",
-      "subscriptionDate": "25/06/2025"
+      "subscriptionDate": "25/03/2025"
     },
     {
       "id": "3",
