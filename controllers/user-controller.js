@@ -133,11 +133,9 @@ exports.getSubscriptionDetailsById = async (req, res)=>{
           ? 0
           : subscriptionExpiration - currentDate,
       fine:
-        returnDate < currentDate
-          ? subscriptionExpiration <= currentDate
-            ? 100
-            : 50
-          : 0,
+        returnDate < currentDate && subscriptionExpiration <= currentDate ? 100
+        :returnDate < currentDate && subscriptionExpiration >=currentDate ?50
+        : 0,
     };
     return res.status(200).json({
       success: true,
